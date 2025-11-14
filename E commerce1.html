@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d9e4f5, #f5e6e8);
+    }
+    header {
+      background: #2b2d42;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      background: #8d99ae;
+      padding: 10px;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    .hidden { display: none; }
+    .product {
+      background: #edf2f4;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 15px;
+      background: #2b2d42;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: black;
+    }
+  </style>
+</head>
+<body>
+
+<header>E-Commerce Portal</header>
+
+<nav>
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('products')">Products</a>
+  <a onclick="show('contact')">Contact Us</a>
+  <a onclick="show('about')">About Us</a>
+  <a onclick="show('login')">Login</a>
+  <a onclick="show('register')">Register</a>
+  <a onclick="show('orders')">Orders</a>
+  <a onclick="show('wishlist')">Wishlist</a>
+  <a onclick="show('report')">Reports</a>
+</nav>
+
+<div class="container">
+
+  <!-- HOME -->
+  <section id="home">
+    <h2>Welcome to Our E-Commerce Portal</h2>
+    <p>Browse products and enjoy seamless shopping!</p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="hidden">
+    <h2>Product Items</h2>
+    <div id="productList"></div>
+  </section>
+
+  <!-- CONTACT US -->
+  <section id="contact" class="hidden">
+    <h2>Contact Us</h2>
+    <textarea placeholder="Write your message..."></textarea>
+    <button onclick="alert('Message Sent!')">Send</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="hidden">
+    <h2>About Us</h2>
+    <p>This is a demo E-Commerce website created for assignment work.</p>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="hidden">
+    <h2>Login</h2>
+    <input id="loginEmail" placeholder="Email" />
+    <input id="loginPass" type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p id="loginError" style="color:red;"></p>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register" class="hidden">
+    <h2>Register</h2>
+    <input id="regName" placeholder="Name" />
+    <input id="regEmail" placeholder="Email" />
+    <input id="regPass" type="password" placeholder="Password" />
+    <input id="regConfirm" type="password" placeholder="Confirm Password" />
+    <button onclick="registerUser()">Register</button>
+    <p id="regError" style="color:red;"></p>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders" class="hidden">
+    <h2>Orders List</h2>
+    <ul id="orderList"></ul>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist" class="hidden">
+    <h2>Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <h2>Report Summary</h2>
+    <p>Total Orders: <span id="orderCount">0</span></p>
+    <p>Total Wishlist Items: <span id="wishlistCount">0</span></p>
+    <p>Total Comments/Reviews: <span id="reviewCount">0</span></p>
+  </section>
+
+</div>
+
+<script>
+  const products = [
+    { id: 1, name: "Wireless Headphones", price: 1500 },
+    { id: 2, name: "Smart Watch", price: 2500 },
+    { id: 3, name: "Bluetooth Speaker", price: 1800 }
+  ];
+
+  const orders = [];
+  const wishlist = [];
+  const reviews = [];
+
+  function show(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function loadProducts() {
+    let html = '';
+    products.forEach(p => {
+      html += `
+        <div class="product">
+          <h3>${p.name}</h3>
+          <p>Price: ₹${p.price}</p>
+          <button onclick="addOrder(${p.id})">Buy</button>
+          <button onclick="addWishlist(${p.id})">Add to Wishlist</button>
+        </div>
+      `;
+    });
+    document.getElementById('productList').innerHTML = html;
+  }
+
+  function addOrder(id) {
+    const item = products.find(p => p.id === id);
+    orders.push(item);
+    alert('Added to Orders!');
+    updateReports();
+  }
+
+  function addWishlist(id) {
+    const item = products.find(p => p.id === id);
+    wishlist.push(item);
+    alert('Added to Wishlist!');
+    updateReports();
+  }
+
+  function login() {
+    const email = document.getElementById('loginEmail').value;
+    const pass = document.getElementById('loginPass').value;
+
+    if (!email.includes('@')) return document.getElementById('loginError').innerText = 'Invalid Email';
+    if (pass.length < 6) return document.getElementById('loginError').innerText = 'Password too short';
+
+    document.getElementById('loginError').innerText = '';
+    alert('Login Successful');
+  }
+
+  function registerUser() {
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const pass = document.getElementById('regPass').value;
+    const confirm = document.getElementById('regConfirm').value;
+
+    if (name.length < 2) return document.getElementById('regError').innerText = 'Name too short';
+    if (!email.includes('@')) return document.getElementById('regError').innerText = 'Invalid Email';
+    if (pass.length < 6) return document.getElementById('regError').innerText = 'Password must be 6+ chars';
+    if (pass !== confirm) return document.getElementById('regError').innerText = 'Passwords do not match';
+
+    document.getElementById('regError').innerText = '';
+    alert('Registered Successfully');
+  }
+
+  function updateReports() {
+    document.getElementById('orderCount').innerText = orders.length;
+    document.getElementById('wishlistCount').innerText = wishlist.length;
+    document.getElementById('reviewCount').innerText = reviews.length;
+  }
+
+  loadProducts();
+</script>
+
+</body>
+</html>
